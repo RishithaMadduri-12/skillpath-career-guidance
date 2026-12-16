@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillPath | Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #251438, #50345F, #BE4BDB);
+            overflow-x: hidden;
+        }
+
+        .background-circle {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(2px);
+            pointer-events: none;
+            z-index: 0;
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .circle1 {
+            width: 280px;
+            height: 280px;
+            background: rgba(240, 171, 252, 0.16);
+            top: 5%;
+            left: 8%;
+        }
+
+        .circle2 {
+            width: 350px;
+            height: 350px;
+            background: rgba(190, 75, 219, 0.18);
+            bottom: 0;
+            right: 5%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-25px);
+            }
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 440px;
+            padding: 42px 35px;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 22px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: appear 0.8s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 30px;
+            font-weight: 800;
+            color: #BE4BDB;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #251438;
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .form-group label {
+            display: block;
+            color: #342344;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1.5px solid #e0d4e8;
+            border-radius: 10px;
+            outline: none;
+            background: #fff;
+            color: #251438;
+            font-size: 15px;
+            position: relative;
+            z-index: 10;
+            pointer-events: auto;
+            user-select: text;
+            cursor: text;
+            opacity: 1;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #BE4BDB;
+            box-shadow: 0 0 0 3px rgba(190, 75, 219, 0.12);
+        }
+
+        .password-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            pointer-events: auto;
+        }
+
+        .password-container input {
+            padding-right: 75px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #BE4BDB;
+            font-weight: 700;
+            cursor: pointer;
+            z-index: 12;
+            padding: 6px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #BE4BDB, #8E44AD);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(142, 68, 173, 0.3);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #777;
+        }
+
+        .register-link a {
+            color: #A33CC7;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        #message {
+            display: none;
+            padding: 12px;
+            margin-top: 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        #message.error {
+            display: block;
+            color: #a32626;
+            background: #ffe7e7;
+        }
+
+        #message.success {
+            display: block;
+            color: #176b39;
+            background: #e4f8eb;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 32px 22px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-circle circle1"></div>
+    <div class="background-circle circle2"></div>
+
+    <div class="login-container">
+
+        <div class="logo">SkillPath</div>
+        <p class="subtitle">Your Career Growth Partner</p>
+
+        <h2>Welcome Back</h2>
+
+        <p class="description">
+            Login to your SkillPath account and continue your career growth journey.
+        </p>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <div class="password-container">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        id="togglePassword"
+                    >
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="login-btn" id="loginBtn">
+                Login →
+            </button>
+
+            <div id="message"></div>
+
+        </form>
+
+        <div class="register-link">
+            Don't have an account?
+            <a href="/register.html">Register here</a>
+        </div>
+
+    </div>
+
+    <script>
+        const passwordInput = document.getElementById("password");
+        const togglePassword = document.getElementById("togglePassword");
+        const loginForm = document.getElementById("loginForm");
+        const message = document.getElementById("message");
+        const loginBtn = document.getElementById("loginBtn");
+
+        // Show / Hide password
+        togglePassword.addEventListener("click", function () {
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                togglePassword.textContent = "Hide";
+            } else {
+                passwordInput.type = "password";
+                togglePassword.textContent = "Show";
+            }
+        });
+
+        // Login functionality
+        loginForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = passwordInput.value;
+
+            message.className = "";
+            message.style.display = "none";
+
+            if (!email || !password) {
+                showMessage("Please enter your email and password.", "error");
+                return;
+            }
+
+            loginBtn.disabled = true;
+            loginBtn.textContent = "Logging in...";
+
+            try {
+                const response = await fetch("/api/students/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Invalid email or password.");
+                }
+
+                const studentId = data.id ?? data.studentId;
+
+                if (studentId == null) {
+                    throw new Error("Student ID was not returned by the server.");
+                }
+
+                localStorage.setItem("studentId", studentId);
+                localStorage.setItem(
+                    "studentName",
+                    data.name ?? data.studentName ?? ""
+                );
+                localStorage.setItem(
+                    "studentEmail",
+                    data.email ?? email
+                );
+
+                showMessage("Login successful! Redirecting...", "success");
+
+                setTimeout(() => {
+                    window.location.href = "/dashboard.html";
+                }, 800);
+
+            } catch (error) {
+                showMessage(
+                    error.message || "Unable to connect to the server.",
+                    "error"
+                );
+
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.textContent = "Login →";
+            }
+        });
+
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.className = type;
+            message.style.display = "block";
+        }
+    </script>
+
+</body>
+</html>

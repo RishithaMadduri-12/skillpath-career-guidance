@@ -1,0 +1,807 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SkillPath | Discover Your Career Potential</title>
+
+<style>
+:root {
+    --bg: #160d20;
+    --surface: #251735;
+    --card: #302044;
+    --primary: #BE4BDB;
+    --secondary: #F0ABFC;
+    --light: #FFF0FA;
+    --muted: #C5B3CE;
+    --border: rgba(240,171,252,0.17);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--light);
+    overflow-x: hidden;
+}
+
+/* Animated background */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(190,75,219,0.17), transparent 30%),
+        radial-gradient(circle at 85% 75%, rgba(240,171,252,0.12), transparent 30%);
+}
+
+.glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.3;
+    animation: floating 9s ease-in-out infinite alternate;
+}
+
+.glow-one {
+    width: 300px;
+    height: 300px;
+    background: #BE4BDB;
+    top: 10%;
+    left: -100px;
+}
+
+.glow-two {
+    width: 350px;
+    height: 350px;
+    background: #9333EA;
+    right: -130px;
+    bottom: 5%;
+    animation-delay: 2s;
+}
+
+.glow-three {
+    width: 180px;
+    height: 180px;
+    background: #F0ABFC;
+    top: 50%;
+    left: 45%;
+    opacity: 0.12;
+    animation-delay: 3s;
+}
+
+@keyframes floating {
+    from {
+        transform: translate(0,0) scale(1);
+    }
+    to {
+        transform: translate(25px,-35px) scale(1.15);
+    }
+}
+
+/* Header */
+
+header {
+    width: 100%;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 5;
+    border-bottom: 1px solid var(--border);
+    background: rgba(22,13,32,0.65);
+    backdrop-filter: blur(15px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-logo {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    color: white;
+    font-size: 18px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #BE4BDB, #9333C9);
+    box-shadow: 0 5px 20px rgba(190,75,219,0.3);
+}
+
+.brand-name {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--light);
+    letter-spacing: 0.3px;
+}
+
+.brand-name span {
+    color: var(--secondary);
+}
+
+.header-tag {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* Hero */
+
+.hero {
+    width: 90%;
+    max-width: 1200px;
+    min-height: 78vh;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 45px;
+    padding: 65px 0;
+}
+
+.hero-content {
+    animation: slideLeft 0.9s ease both;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 15px;
+    border-radius: 30px;
+    color: var(--secondary);
+    background: rgba(190,75,219,0.12);
+    border: 1px solid rgba(240,171,252,0.2);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin-bottom: 25px;
+}
+
+.eyebrow-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--secondary);
+    box-shadow: 0 0 10px var(--secondary);
+}
+
+h1 {
+    font-size: clamp(43px, 6vw, 69px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+h1 span {
+    display: block;
+    background: linear-gradient(90deg, #F0ABFC, #BE4BDB, #E9B6FF);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero-content h2 {
+    font-size: 21px;
+    color: #E8D7F0;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.description {
+    max-width: 570px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 32px;
+}
+
+/* Buttons */
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.primary-btn {
+    padding: 16px 28px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(120deg, #BE4BDB, #9333C9);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(190,75,219,0.27);
+    transition: 0.35s;
+}
+
+.primary-btn span {
+    margin-left: 12px;
+    font-size: 19px;
+}
+
+.primary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 13px 30px rgba(190,75,219,0.4);
+    filter: brightness(1.12);
+}
+
+.secondary-btn {
+    padding: 15px 23px;
+    border: 1px solid rgba(240,171,252,0.3);
+    border-radius: 11px;
+    background: transparent;
+    color: var(--secondary);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.secondary-btn:hover {
+    background: rgba(190,75,219,0.12);
+    border-color: var(--secondary);
+}
+
+/* Hero visual */
+
+.hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 440px;
+    animation: slideRight 1s ease both;
+}
+
+.visual-circle {
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    border: 1px solid rgba(240,171,252,0.25);
+    background:
+        radial-gradient(circle, rgba(190,75,219,0.19), rgba(48,32,68,0.2) 65%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: breathe 5s ease-in-out infinite;
+}
+
+.visual-circle::before,
+.visual-circle::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(240,171,252,0.13);
+    border-radius: 50%;
+}
+
+.visual-circle::before {
+    inset: -25px;
+}
+
+.visual-circle::after {
+    inset: -50px;
+}
+
+.center-logo {
+    width: 150px;
+    height: 150px;
+    border-radius: 35px;
+    background: linear-gradient(145deg, #BE4BDB, #7130A1);
+    box-shadow: 0 20px 65px rgba(190,75,219,0.35);
+    display: grid;
+    place-items: center;
+    font-size: 55px;
+    font-weight: 900;
+    color: white;
+    transform: rotate(-8deg);
+    animation: logoFloat 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.035); }
+}
+
+@keyframes logoFloat {
+    0%, 100% { transform: rotate(-8deg) translateY(0); }
+    50% { transform: rotate(-3deg) translateY(-12px); }
+}
+
+/* Floating information cards */
+
+.floating-card {
+    position: absolute;
+    background: rgba(48,32,68,0.92);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 18px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    animation: cardFloat 5s ease-in-out infinite;
+}
+
+.floating-card strong {
+    display: block;
+    color: var(--secondary);
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.floating-card small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.card-top {
+    top: 45px;
+    right: 0;
+}
+
+.card-bottom {
+    bottom: 50px;
+    left: 0;
+    animation-delay: 1.5s;
+}
+
+@keyframes cardFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-13px); }
+}
+
+/* Features */
+
+.features {
+    width: 90%;
+    max-width: 1200px;
+    margin: 10px auto 75px;
+}
+
+.features-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.features-heading h2 {
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.features-heading h2 span {
+    color: var(--secondary);
+}
+
+.features-heading p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: rgba(48,32,68,0.72);
+    border: 1px solid var(--border);
+    padding: 27px;
+    border-radius: 17px;
+    transition: 0.35s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(240,171,252,0.55);
+    box-shadow: 0 15px 35px rgba(190,75,219,0.12);
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: rgba(190,75,219,0.15);
+    border-radius: 13px;
+    color: var(--secondary);
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+    color: var(--light);
+}
+
+.feature-card p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+/* Bottom statement */
+
+.bottom-banner {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto 65px;
+    text-align: center;
+    padding: 38px 20px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: linear-gradient(120deg, rgba(190,75,219,0.13), rgba(48,32,68,0.7));
+}
+
+.bottom-banner h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.bottom-banner p {
+    color: var(--secondary);
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* Footer */
+
+footer {
+    padding: 25px 15px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: #A895B5;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Entry animations */
+
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Responsive */
+
+@media(max-width:850px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 65px;
+    }
+
+    .description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        min-height: 400px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .card-top {
+        right: 4%;
+    }
+
+    .card-bottom {
+        left: 4%;
+    }
+}
+
+@media(max-width:550px) {
+    header {
+        padding: 17px 5%;
+    }
+
+    .header-tag {
+        display: none;
+    }
+
+    .hero {
+        width: 90%;
+        padding: 55px 0 30px;
+        gap: 10px;
+    }
+
+    h1 {
+        font-size: 43px;
+        letter-spacing: -1.5px;
+    }
+
+    .hero-content h2 {
+        font-size: 18px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        width: 100%;
+    }
+
+    .hero-visual {
+        min-height: 330px;
+    }
+
+    .visual-circle {
+        width: 220px;
+        height: 220px;
+    }
+
+    .center-logo {
+        width: 105px;
+        height: 105px;
+        font-size: 40px;
+        border-radius: 25px;
+    }
+
+    .floating-card {
+        padding: 11px 13px;
+    }
+
+    .card-top {
+        top: 20px;
+    }
+
+    .card-bottom {
+        bottom: 20px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features-heading h2 {
+        font-size: 24px;
+    }
+
+    .bottom-banner h2 {
+        font-size: 21px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <div class="glow glow-three"></div>
+</div>
+
+<header>
+    <div class="brand">
+        <div class="brand-logo">SP</div>
+        <div class="brand-name">Skill<span>Path</span></div>
+    </div>
+
+    <div class="header-tag">
+        STUDENT SKILL GAP ANALYZER
+    </div>
+</header>
+
+<main>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                YOUR CAREER JOURNEY STARTS HERE
+            </div>
+
+            <h1>
+                Discover Your
+                <span>Career Potential.</span>
+            </h1>
+
+            <h2>Student Skill Gap Analyzer & Career Guidance</h2>
+
+            <p class="description">
+                Take control of your future with SkillPath.
+                Discover your current skills, identify the gaps
+                between your abilities and career goals, and follow
+                a personalized learning path to build the skills
+                employers are looking for.
+            </p>
+
+            <div class="hero-actions">
+
+                <button class="primary-btn" onclick="goToLogin()">
+                    Get Started <span>→</span>
+                </button>
+
+                <button class="secondary-btn" onclick="scrollToFeatures()">
+                    Explore Features
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="visual-circle">
+                <div class="center-logo">SP</div>
+            </div>
+
+            <div class="floating-card card-top">
+                <strong>Skill Assessment</strong>
+                <small>Discover your strengths</small>
+            </div>
+
+            <div class="floating-card card-bottom">
+                <strong>Career Growth</strong>
+                <small>Build your future step by step</small>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="features" id="features">
+
+        <div class="features-heading">
+            <h2>Everything You Need to <span>Grow</span></h2>
+            <p>
+                A smarter way to understand your abilities and prepare
+                for your dream career.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">◎</div>
+                <h3>Skill Assessment</h3>
+                <p>
+                    Evaluate your current technical skills and
+                    understand your strengths and knowledge level.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⌕</div>
+                <h3>Skill Gap Analysis</h3>
+                <p>
+                    Compare your current abilities with your
+                    selected career requirements and identify
+                    areas that need improvement.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">↗</div>
+                <h3>Career Guidance</h3>
+                <p>
+                    Explore career opportunities and understand
+                    the skills needed to move towards your goals.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">▤</div>
+                <h3>Learning Roadmap</h3>
+                <p>
+                    Follow structured learning tasks to improve
+                    your knowledge and develop practical skills.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">✓</div>
+                <h3>Progress Tracking</h3>
+                <p>
+                    Track completed learning tasks and monitor
+                    your development throughout your journey.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">◈</div>
+                <h3>Career Readiness</h3>
+                <p>
+                    View your career readiness score and understand
+                    how close you are to reaching your skill targets.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="bottom-banner">
+        <h2>Your Future Begins With the Right Skills.</h2>
+        <p>YOUR SKILLS. YOUR GROWTH. YOUR FUTURE.</p>
+    </section>
+
+</main>
+
+<footer>
+    &copy; 2026 SkillPath | Student Skill Gap Analyzer and Career Guidance Platform
+</footer>
+
+<script>
+
+function goToLogin() {
+    window.location.href = "/login.html";
+}
+
+function scrollToFeatures() {
+    document.getElementById("features").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillPath | Learning Roadmap</title>
+
+<style>
+:root {
+    --primary: #BE4BDB;
+    --secondary: #F0ABFC;
+    --dark: #251438;
+    --card: #3B2450;
+    --hover: #50345F;
+    --light: #FFF0FA;
+    --muted: #D7C5E0;
+    --border: rgba(240,171,252,.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1D102B, #3B2450, #251438);
+    background-size: 300% 300%;
+    animation: backgroundMove 15s ease infinite;
+    color: var(--light);
+    padding: 25px;
+    overflow-x: hidden;
+}
+
+@keyframes backgroundMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(190,75,219,.08); }
+    50% { box-shadow: 0 0 25px rgba(190,75,219,.2); }
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 40px;
+    padding: 18px 22px;
+    background: rgba(37,20,56,.8);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    animation: fadeUp .7s ease;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--secondary);
+    letter-spacing: 1px;
+}
+
+nav div:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 19px;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--secondary);
+}
+
+header {
+    margin-bottom: 28px;
+    animation: fadeUp .8s ease;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.section {
+    background: rgba(59,36,80,.82);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 23px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+    animation: fadeUp .7s ease both;
+    transition: .3s;
+}
+
+.section:hover {
+    border-color: rgba(240,171,252,.5);
+    transform: translateY(-3px);
+}
+
+.section h2 {
+    margin-bottom: 15px;
+}
+
+.purple {
+    color: var(--secondary);
+}
+
+.muted {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.progress-track,
+.skill-progress {
+    height: 12px;
+    background: #251438;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 17px 0;
+}
+
+.progress-fill,
+.skill-progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #BE4BDB, #F0ABFC);
+    border-radius: 20px;
+    transition: width .7s ease;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.skill-title {
+    color: var(--secondary);
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.skill-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.task {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 16px 5px;
+    border-bottom: 1px solid rgba(240,171,252,.12);
+    line-height: 1.6;
+    transition: .25s;
+}
+
+.task:last-child {
+    border-bottom: none;
+}
+
+.task:hover {
+    background: rgba(190,75,219,.07);
+    padding-left: 10px;
+    border-radius: 7px;
+}
+
+.task input {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.task input:disabled {
+    cursor: wait;
+}
+
+.task label {
+    cursor: pointer;
+    font-size: 14px;
+    color: #F5EAF8;
+}
+
+.task input:checked + label {
+    color: #BCA8C9;
+    text-decoration: line-through;
+}
+
+.task input:disabled + label {
+    opacity: .65;
+}
+
+.empty {
+    background: rgba(59,36,80,.85);
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.empty h2 {
+    color: var(--secondary);
+    margin-bottom: 10px;
+}
+
+.links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.links a {
+    display: inline-block;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: var(--dark);
+    font-weight: bold;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.links a.secondary {
+    background: transparent;
+    color: var(--secondary);
+    border: 1px solid var(--primary);
+}
+
+.links a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(190,75,219,.2);
+}
+
+#statusMessage {
+    margin-top: 12px;
+    color: var(--secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--secondary);
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px 10px;
+    margin-top: 35px;
+    border-top: 1px solid var(--border);
+    color: #BCA8C9;
+    font-size: 13px;
+}
+
+@media(max-width: 700px) {
+    body {
+        padding: 15px;
+    }
+
+    nav {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    nav div:last-child {
+        gap: 13px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    .section {
+        padding: 19px;
+    }
+
+    .progress-info {
+        flex-direction: column;
+    }
+
+    .links a {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<nav>
+    <div class="logo">SkillPath</div>
+
+    <div>
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/careers.html">Careers</a>
+        <a href="/roadmap.html" class="active">Roadmap</a>
+        <a href="/progress.html">Progress</a>
+        <a href="/analysis.html">Analysis</a>
+    </div>
+</nav>
+
+<header>
+    <h1>My Learning Roadmap</h1>
+    <p>
+        Follow your personalized learning plan, complete practical tasks
+        and develop the skills needed for your selected career.
+    </p>
+</header>
+
+<!-- OVERALL PROGRESS -->
+
+<div class="section">
+    <h2 id="careerTitle" class="purple">Loading career...</h2>
+
+    <p class="muted" id="progressText">
+        Loading your learning progress...
+    </p>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <div class="progress-info">
+        <span id="completedText">0 tasks completed</span>
+        <span id="remainingText">0 tasks remaining</span>
+    </div>
+</div>
+
+<!-- PERSONALIZED SKILL ROADMAP -->
+
+<div id="roadmap"></div>
+
+<!-- STATUS AND NAVIGATION -->
+
+<div class="section">
+    <p id="statusMessage">
+        <span class="status-dot"></span>
+        Loading roadmap...
+    </p>
+
+    <div class="links">
+        <a href="/progress.html">View My Progress</a>
+        <a href="/analysis.html" class="secondary">Career Analysis</a>
+        <a href="/dashboard.html" class="secondary">Back to Dashboard</a>
+    </div>
+</div>
+
+<footer>
+    © 2026 SkillPath | Student Skill Gap Analyzer and Career Guidance Platform
+</footer>
+
+</div>
+
+<script>
+
+const studentId = localStorage.getItem("studentId");
+
+const roadmapElement = document.getElementById("roadmap");
+const statusMessage = document.getElementById("statusMessage");
+
+let assessment = null;
+let completedTasks = {};
+let taskCount = 0;
+let savingTasks = new Set();
+
+// LEARNING TASKS FOR EACH SKILL
+
+const learningTasks = {
+
+    "Python": [
+        "Learn Python variables, data types and operators.",
+        "Practice conditional statements and loops.",
+        "Learn functions, lists, tuples and dictionaries.",
+        "Understand file handling and exception handling.",
+        "Build a small Python project."
+    ],
+
+    "OOP": [
+        "Understand classes and objects.",
+        "Practice constructors and methods.",
+        "Learn inheritance and polymorphism.",
+        "Understand encapsulation and abstraction.",
+        "Build an object-oriented application."
+    ],
+
+    "SQL": [
+        "Learn SQL commands and database basics.",
+        "Practice SELECT, INSERT, UPDATE and DELETE.",
+        "Understand WHERE, ORDER BY and GROUP BY.",
+        "Practice joins and subqueries.",
+        "Create and query a small database."
+    ],
+
+    "Data Structures": [
+        "Understand arrays and linked lists.",
+        "Practice stacks and queues.",
+        "Learn searching techniques.",
+        "Learn sorting techniques.",
+        "Solve basic data structure problems."
+    ],
+
+    "Git": [
+        "Understand version control and Git.",
+        "Learn init, add and commit commands.",
+        "Practice branches and merging.",
+        "Learn GitHub repositories and push/pull.",
+        "Upload a project to GitHub."
+    ],
+
+    "Java": [
+        "Learn Java syntax, variables and data types.",
+        "Practice loops and conditional statements.",
+        "Understand classes and objects.",
+        "Learn exception handling and collections.",
+        "Build a small Java application."
+    ],
+
+    "HTML": [
+        "Learn HTML document structure.",
+        "Practice headings, paragraphs and links.",
+        "Create forms and tables.",
+        "Understand semantic HTML.",
+        "Build a multi-page website."
+    ],
+
+    "CSS": [
+        "Learn selectors, colors and typography.",
+        "Practice the CSS box model.",
+        "Learn Flexbox and Grid.",
+        "Create responsive layouts.",
+        "Style a complete website."
+    ],
+
+    "JavaScript": [
+        "Learn variables, data types and operators.",
+        "Practice functions and conditions.",
+        "Understand arrays and objects.",
+        "Learn DOM manipulation and events.",
+        "Build an interactive web application."
+    ],
+
+    "Spring Boot": [
+        "Understand Spring Boot project structure.",
+        "Learn controllers and REST APIs.",
+        "Practice service and repository layers.",
+        "Connect Spring Boot with MySQL.",
+        "Build a CRUD application."
+    ],
+
+    "Statistics": [
+        "Learn mean, median and mode.",
+        "Understand variance and standard deviation.",
+        "Study probability basics.",
+        "Learn correlation and distributions.",
+        "Analyze a small dataset."
+    ],
+
+    "Machine Learning": [
+        "Understand supervised and unsupervised learning.",
+        "Learn regression algorithms.",
+        "Practice classification algorithms.",
+        "Understand model evaluation.",
+        "Build a simple machine learning project."
+    ],
+
+    "Data Visualization": [
+        "Understand data visualization principles.",
+        "Learn charts and graphs.",
+        "Practice Python visualization libraries.",
+        "Create meaningful data dashboards.",
+        "Present insights from a dataset."
+    ],
+
+    "Excel": [
+        "Learn spreadsheet basics and formatting.",
+        "Practice formulas and functions.",
+        "Understand sorting and filtering.",
+        "Learn pivot tables and charts.",
+        "Create an Excel dashboard."
+    ],
+
+    "Power BI": [
+        "Understand the Power BI interface.",
+        "Import and clean datasets.",
+        "Learn basic data modeling.",
+        "Create charts and interactive reports.",
+        "Build a Power BI dashboard."
+    ],
+
+    "Deep Learning": [
+        "Understand neural network basics.",
+        "Learn neurons and activation functions.",
+        "Study forward and backward propagation.",
+        "Explore deep learning frameworks.",
+        "Build a basic neural network project."
+    ],
+
+    "AI Tools": [
+        "Understand artificial intelligence basics.",
+        "Explore common AI tools.",
+        "Learn prompt engineering basics.",
+        "Practice using AI APIs.",
+        "Build a small AI-powered application."
+    ],
+
+    "Mathematics": [
+        "Revise algebra fundamentals.",
+        "Learn matrices and vectors.",
+        "Understand probability.",
+        "Study calculus basics.",
+        "Practice mathematics used in AI."
+    ],
+
+    "Linux": [
+        "Understand Linux file systems.",
+        "Practice basic terminal commands.",
+        "Learn file permissions.",
+        "Understand process management.",
+        "Complete Linux exercises."
+    ],
+
+    "Networking": [
+        "Understand network fundamentals.",
+        "Learn IP addresses and subnetting.",
+        "Study TCP/IP and DNS.",
+        "Understand routers and firewalls.",
+        "Practice networking concepts."
+    ],
+
+    "Cloud Computing": [
+        "Understand cloud computing concepts.",
+        "Learn IaaS, PaaS and SaaS.",
+        "Explore cloud storage and computing.",
+        "Learn basic cloud deployment.",
+        "Deploy a small cloud application."
+    ],
+
+    "Security": [
+        "Understand cybersecurity fundamentals.",
+        "Learn common security threats.",
+        "Study authentication and authorization.",
+        "Understand encryption basics.",
+        "Practice safe security principles."
+    ],
+
+    "Risk Analysis": [
+        "Understand information security risks.",
+        "Identify common threats and vulnerabilities.",
+        "Learn risk assessment methods.",
+        "Study risk mitigation strategies.",
+        "Prepare a sample risk assessment."
+    ],
+
+    "MySQL": [
+        "Understand relational databases.",
+        "Learn MySQL table creation.",
+        "Practice SQL queries.",
+        "Understand primary and foreign keys.",
+        "Build a small MySQL database."
+    ],
+
+    "Database Design": [
+        "Understand entities and relationships.",
+        "Learn ER diagrams.",
+        "Study database normalization.",
+        "Practice primary and foreign keys.",
+        "Design a sample database."
+    ],
+
+    "Data Modeling": [
+        "Understand data modeling concepts.",
+        "Learn conceptual and logical models.",
+        "Practice ER modeling.",
+        "Understand relational schemas.",
+        "Create a sample data model."
+    ],
+
+    "Performance Tuning": [
+        "Understand database performance.",
+        "Learn indexing basics.",
+        "Study query optimization.",
+        "Analyze slow SQL queries.",
+        "Practice improving query performance."
+    ],
+
+    "Docker": [
+        "Understand containers and Docker.",
+        "Explore Docker images and containers.",
+        "Write a basic Dockerfile.",
+        "Learn container networking.",
+        "Containerize a small application."
+    ],
+
+    "CI/CD": [
+        "Understand continuous integration.",
+        "Learn continuous delivery concepts.",
+        "Explore automated build pipelines.",
+        "Understand automated testing.",
+        "Create a basic CI/CD pipeline."
+    ],
+
+    "Responsive Design": [
+        "Understand responsive design principles.",
+        "Learn CSS media queries.",
+        "Practice flexible layouts.",
+        "Test websites on different screen sizes.",
+        "Create a responsive website."
+    ],
+
+    "Programming": [
+        "Understand programming fundamentals.",
+        "Practice variables and data types.",
+        "Learn functions and conditions.",
+        "Practice loops and problem solving.",
+        "Build a small programming project."
+    ],
+
+    "Algorithms": [
+        "Understand algorithm fundamentals.",
+        "Learn searching algorithms.",
+        "Practice sorting algorithms.",
+        "Understand time complexity.",
+        "Solve algorithm problems."
+    ],
+
+    "REST APIs": [
+        "Understand REST API concepts.",
+        "Learn HTTP methods and status codes.",
+        "Practice JSON requests and responses.",
+        "Create a simple REST endpoint.",
+        "Test APIs using an API client."
+    ],
+
+    "Figma": [
+        "Explore the Figma interface.",
+        "Learn frames and components.",
+        "Practice colors and typography.",
+        "Create a simple design.",
+        "Design a sample application screen."
+    ],
+
+    "Wireframing": [
+        "Understand wireframing concepts.",
+        "Sketch basic page layouts.",
+        "Learn low-fidelity wireframes.",
+        "Practice user flow diagrams.",
+        "Create a website wireframe."
+    ],
+
+    "Prototyping": [
+        "Understand interactive prototypes.",
+        "Learn clickable interactions.",
+        "Practice screen transitions.",
+        "Test prototype usability.",
+        "Create an interactive prototype."
+    ],
+
+    "User Research": [
+        "Understand user research basics.",
+        "Learn how to prepare surveys.",
+        "Practice user interviews.",
+        "Study user needs and behavior.",
+        "Prepare a simple research report."
+    ],
+
+    "Visual Design": [
+        "Understand color theory.",
+        "Learn typography principles.",
+        "Practice visual hierarchy.",
+        "Study spacing and alignment.",
+        "Design a clean user interface."
+    ]
+
+};
+
+// RETURN TASKS FOR A SKILL
+
+function getTasksForSkill(skillName) {
+
+    return learningTasks[skillName] || [
+
+        "Understand the fundamentals of " + skillName + ".",
+        "Learn the important concepts of " + skillName + ".",
+        "Practice beginner exercises related to " + skillName + ".",
+        "Apply " + skillName + " in a practical exercise.",
+        "Complete a mini project using " + skillName + "."
+
+    ];
+
+}
+
+// LOCAL STORAGE KEY
+
+function getStorageKey() {
+
+    return "skillPathRoadmap_" +
+        encodeURIComponent(studentId) + "_" +
+        encodeURIComponent(assessment.career);
+
+}
+
+// UPDATE OVERALL PROGRESS
+
+function updateProgress() {
+
+    const checkboxes =
+        document.querySelectorAll(".task-checkbox");
+
+    const completedCount =
+        Array.from(checkboxes).filter(box => box.checked).length;
+
+    const remainingCount = taskCount - completedCount;
+
+    const percentage = taskCount > 0
+        ? Math.round((completedCount / taskCount) * 100)
+        : 100;
+
+    document.getElementById("progressText").textContent =
+        percentage + "% of your learning roadmap completed.";
+
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+
+    document.getElementById("completedText").textContent =
+        completedCount + " tasks completed";
+
+    document.getElementById("remainingText").textContent =
+        remainingCount + " tasks remaining";
+
+}
+
+// LOAD SAVED PROGRESS FROM DATABASE AND LOCAL STORAGE
+
+async function loadSavedProgress() {
+
+    completedTasks = {};
+
+    // Restore local progress first.
+
+    try {
+
+        const localData = localStorage.getItem(getStorageKey());
+
+        if (localData) {
+
+            const localTasks = JSON.parse(localData);
+
+            if (
+                localTasks &&
+                typeof localTasks === "object" &&
+                !Array.isArray(localTasks)
+            ) {
+                completedTasks = localTasks;
+            }
+
+        }
+
+    } catch (error) {
+
+        console.warn("Local progress could not be restored.");
+
+    }
+
+    // Database values take priority over local values.
+
+    try {
+
+        const url = "/api/roadmap/" +
+            encodeURIComponent(studentId) + "/" +
+            encodeURIComponent(assessment.career);
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Database progress could not be loaded.");
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error("Invalid roadmap response.");
+        }
+
+        data.forEach(item => {
+
+            if (item.taskKey) {
+
+                completedTasks[item.taskKey] =
+                    item.completed === true ||
+                    item.completed === "true" ||
+                    item.isCompleted === true ||
+                    item.isCompleted === "true";
+
+            }
+
+        });
+
+        localStorage.setItem(
+            getStorageKey(),
+            JSON.stringify(completedTasks)
+        );
+
+        statusMessage.textContent =
+            "Your learning progress is synchronized with the database.";
+
+    } catch (error) {
+
+        console.warn("Database synchronization:", error);
+
+        statusMessage.textContent =
+            "Showing locally saved progress. Database synchronization is unavailable.";
+
+    }
+
+}
+
+// SAVE TASK COMPLETION
+
+async function saveTaskProgress(taskKey, isCompleted, checkbox) {
+
+    if (savingTasks.has(taskKey)) {
+        return;
+    }
+
+    savingTasks.add(taskKey);
+    checkbox.disabled = true;
+
+    statusMessage.textContent = "Saving your progress...";
+
+    try {
+
+        const response = await fetch("/api/roadmap/save", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                studentId: Number(studentId),
+                career: assessment.career,
+                taskKey: taskKey,
+                completed: isCompleted
+
+            })
+
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to save task progress.");
+        }
+
+        completedTasks[taskKey] = isCompleted;
+
+        localStorage.setItem(
+            getStorageKey(),
+            JSON.stringify(completedTasks)
+        );
+
+        statusMessage.textContent =
+            "Your learning progress has been saved successfully.";
+
+        updateProgress();
+
+    } catch (error) {
+
+        checkbox.checked = !isCompleted;
+
+        statusMessage.textContent =
+            "Could not save your progress. Please try again.";
+
+        console.error("Task saving error:", error);
+
+        updateProgress();
+
+    } finally {
+
+        checkbox.disabled = false;
+        savingTasks.delete(taskKey);
+
+    }
+
+}
+
+// CREATE ROADMAP
+
+function createRoadmap(skills) {
+
+    roadmapElement.innerHTML = "";
+    taskCount = 0;
+
+    const skillsToImprove = skills.filter(skill =>
+        skill.currentLevel < skill.requiredLevel
+    );
+
+    if (skillsToImprove.length === 0) {
+
+        roadmapElement.innerHTML = `
+            <div class="empty">
+                <h2>All Skill Requirements Achieved!</h2>
+
+                <p>
+                    Excellent work! Your assessed skills have reached
+                    their required levels. Continue practising and
+                    building projects to improve further.
+                </p>
+            </div>
+        `;
+
+        updateProgress();
+
+        statusMessage.textContent =
+            "No improvement tasks are currently required.";
+
+        return;
+
+    }
+
+    skillsToImprove.forEach((skill, skillIndex) => {
+
+        const tasks = getTasksForSkill(skill.skill);
+
+        const section = document.createElement("div");
+        section.className = "section";
+
+        const heading = document.createElement("h2");
+        heading.className = "skill-title";
+        heading.textContent =
+            skill.skill + " Improvement Plan";
+
+        const description = document.createElement("p");
+        description.className = "skill-description";
+
+        description.textContent =
+            "Current level: " + skill.currentLevel +
+            "/4 | Target level: " + skill.requiredLevel + "/4";
+
+        const skillBar = document.createElement("div");
+        skillBar.className = "skill-progress";
+
+        const skillFill = document.createElement("div");
+        skillFill.className = "skill-progress-fill";
+
+        const percentage = Math.min(
+            (skill.currentLevel / skill.requiredLevel) * 100,
+            100
+        );
+
+        skillFill.style.width = percentage + "%";
+
+        skillBar.appendChild(skillFill);
+
+        section.append(heading, description, skillBar);
+
+        tasks.forEach((task, taskIndex) => {
+
+            const taskKey = skill.skill + "-" + taskIndex;
+
+            const row = document.createElement("div");
+            row.className = "task";
+
+            const checkbox = document.createElement("input");
+
+            checkbox.type = "checkbox";
+            checkbox.className = "task-checkbox";
+
+            checkbox.id =
+                "task-" + skillIndex + "-" + taskIndex;
+
+            checkbox.checked =
+                completedTasks[taskKey] === true;
+
+            const label = document.createElement("label");
+
+            label.htmlFor = checkbox.id;
+            label.textContent = task;
+
+            checkbox.addEventListener("change", () => {
+
+                saveTaskProgress(
+                    taskKey,
+                    checkbox.checked,
+                    checkbox
+                );
+
+            });
+
+            row.append(checkbox, label);
+            section.appendChild(row);
+
+        });
+
+        taskCount += tasks.length;
+
+        roadmapElement.appendChild(section);
+
+    });
+
+    updateProgress();
+
+    if (statusMessage.textContent.includes("synchronized")) {
+        statusMessage.textContent =
+            "Your personalized learning roadmap is ready. Progress is synchronized.";
+    } else {
+        statusMessage.textContent =
+            "Your personalized learning roadmap is ready.";
+    }
+
+}
+
+// INITIALIZE ROADMAP
+
+async function initializeRoadmap() {
+
+    if (!studentId) {
+
+        document.getElementById("careerTitle").textContent =
+            "Login Required";
+
+        statusMessage.textContent =
+            "Please log in to view your learning roadmap.";
+
+        roadmapElement.innerHTML = `
+            <div class="empty">
+                <h2>Login Required</h2>
+
+                <p>
+                    Please log in and complete your skill assessment
+                    to access your personalized learning roadmap.
+                </p>
+
+                <div class="links">
+                    <a href="/login.html">Go to Login</a>
+                </div>
+            </div>
+        `;
+
+        return;
+
+    }
+
+    try {
+
+        statusMessage.textContent =
+            "Loading your assessment records...";
+
+        const response = await fetch(
+            "/api/assessments/student/" +
+            encodeURIComponent(studentId)
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load assessment records.");
+        }
+
+        const records = await response.json();
+
+        if (!Array.isArray(records) || records.length === 0) {
+
+            document.getElementById("careerTitle").textContent =
+                "Assessment Required";
+
+            roadmapElement.innerHTML = `
+                <div class="empty">
+                    <h2>Complete Your Skill Assessment</h2>
+
+                    <p>
+                        Your personalized learning roadmap will appear
+                        after you complete your skill assessment.
+                    </p>
+
+                    <div class="links">
+                        <a href="/assessment.html">Start Assessment</a>
+                    </div>
+                </div>
+            `;
+
+            statusMessage.textContent =
+                "No assessment records found.";
+
+            return;
+
+        }
+
+        // VALIDATE ASSESSMENT RECORDS
+
+        const validRecords = records.filter(record => {
+
+            const current = Number(record.currentLevel);
+            const required = Number(record.requiredLevel);
+            const date = new Date(record.assessmentDate).getTime();
+
+            return record.skill &&
+                record.career &&
+                Number.isFinite(current) &&
+                current >= 0 &&
+                current <= 4 &&
+                Number.isFinite(required) &&
+                required > 0 &&
+                required <= 4 &&
+                Number.isFinite(date);
+
+        });
+
+        if (validRecords.length === 0) {
+            throw new Error(
+                "No valid assessment records were found."
+            );
+        }
+
+        // FIND THE LATEST ASSESSMENT
+
+        const latestTime = Math.max(
+            ...validRecords.map(record =>
+                new Date(record.assessmentDate).getTime()
+            )
+        );
+
+        const latestRecord = validRecords.find(record =>
+            new Date(record.assessmentDate).getTime() === latestTime
+        );
+
+        const career = latestRecord.career;
+
+        const latestAssessment = validRecords.filter(record => {
+
+            const recordTime =
+                new Date(record.assessmentDate).getTime();
+
+            return record.career === career &&
+                Math.abs(recordTime - latestTime) <= 2000;
+
+        });
+
+        // REMOVE DUPLICATE SKILLS
+
+        const uniqueSkills = new Map();
+
+        latestAssessment.forEach(record => {
+
+            uniqueSkills.set(record.skill, {
+
+                skill: record.skill,
+                currentLevel: Number(record.currentLevel),
+                requiredLevel: Number(record.requiredLevel)
+
+            });
+
+        });
+
+        assessment = {
+
+            career: career,
+            skills: Array.from(uniqueSkills.values())
+
+        };
+
+        // STORE SELECTED CAREER
+
+        localStorage.setItem("selectedCareer", career);
+
+        localStorage.setItem(
+            "skillAssessment",
+            JSON.stringify(assessment)
+        );
+
+        document.getElementById("careerTitle").textContent =
+            career + " Learning Roadmap";
+
+        // LOAD SAVED TASK PROGRESS
+
+        await loadSavedProgress();
+
+        // GENERATE ROADMAP
+
+        createRoadmap(assessment.skills);
+
+    } catch (error) {
+
+        console.error("Roadmap loading error:", error);
+
+        document.getElementById("careerTitle").textContent =
+            "Unable to Load Roadmap";
+
+        roadmapElement.innerHTML = `
+            <div class="empty">
+                <h2>Something Went Wrong</h2>
+                <p>${escapeHTML(error.message)}</p>
+                <div class="links">
+                    <a href="/assessment.html">View Assessment</a>
+                    <a href="/dashboard.html" class="secondary">Dashboard</a>
+                </div>
+            </div>
+        `;
+
+        statusMessage.textContent =
+            "Please check your application and try again.";
+
+    }
+
+}
+
+// SAFE TEXT DISPLAY
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, character => {
+
+        const replacements = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+
+        return replacements[character];
+
+    });
+
+}
+
+// START
+
+initializeRoadmap();
+
+</script>
+
+</body>
+</html>

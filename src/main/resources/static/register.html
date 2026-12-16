@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillPath | Registration</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            background: linear-gradient(135deg, #160d20, #251438, #3b2450);
+            color: white;
+        }
+
+        .glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: .3;
+            background: #BE4BDB;
+            top: -100px;
+            left: -100px;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 490px;
+            padding: 38px 32px;
+            background: rgba(59, 36, 80, .9);
+            border: 1px solid rgba(240, 171, 252, .3);
+            border-radius: 22px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.3);
+            animation: appear .7s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            margin: auto auto 15px;
+            display: grid;
+            place-items: center;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #BE4BDB, #F0ABFC);
+            color: #251438;
+            font-size: 23px;
+            font-weight: 900;
+        }
+
+        h1 {
+            text-align: center;
+            color: #F0ABFC;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #d7c8df;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid rgba(240,171,252,.3);
+            border-radius: 11px;
+            background: #251438;
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: .3s;
+        }
+
+        input::placeholder {
+            color: #b9a9c5;
+        }
+
+        select option {
+            background: #251438;
+            color: white;
+        }
+
+        input:focus, select:focus {
+            border-color: #F0ABFC;
+            box-shadow: 0 0 0 3px rgba(240,171,252,.12);
+        }
+
+        /* Password field */
+
+        .password-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-container input {
+            padding-right: 70px;
+            position: relative;
+            z-index: 2;
+            pointer-events: auto;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #F0ABFC;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 3;
+            padding: 5px;
+            margin: 0;
+            width: auto;
+        }
+
+        .toggle-password:hover {
+            transform: translateY(-50%);
+            box-shadow: none;
+        }
+
+        button[type="submit"] {
+            padding: 15px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(120deg, #BE4BDB, #F0ABFC);
+            color: #251438;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(190,75,219,.3);
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 17px;
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            color: #d7c8df;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #F0ABFC;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media(max-width:480px) {
+            .container {
+                padding: 28px 20px;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<main class="container">
+
+    <div class="logo">SP</div>
+
+    <h1>SkillPath</h1>
+    <h2>Create Your Account</h2>
+
+    <p class="subtitle">
+        Discover your skills, identify skill gaps and explore
+        career opportunities.
+    </p>
+
+    <form id="registrationForm">
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Full Name"
+            autocomplete="name"
+            required
+        >
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Email Address"
+            autocomplete="email"
+            required
+        >
+
+        <input
+            type="text"
+            id="college"
+            placeholder="College Name"
+            required
+        >
+
+        <input
+            type="text"
+            id="course"
+            placeholder="Course (Example: CSE)"
+            required
+        >
+
+        <select id="year" required>
+            <option value="">Select Your Year</option>
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year</option>
+        </select>
+
+        <!-- Password field with Show/Hide option -->
+
+        <div class="password-container">
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Create Password (Minimum 8 characters)"
+                minlength="8"
+                autocomplete="new-password"
+                required
+            >
+
+            <button
+                type="button"
+                id="togglePassword"
+                class="toggle-password"
+            >
+                Show
+            </button>
+
+        </div>
+
+        <button type="submit" id="registerButton">
+            Create Account →
+        </button>
+
+    </form>
+
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <div class="login-link">
+        Already have an account?
+        <a href="/login.html">Login here</a>
+    </div>
+
+</main>
+
+<script>
+
+    const form = document.getElementById("registrationForm");
+    const message = document.getElementById("message");
+    const button = document.getElementById("registerButton");
+
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+
+    // SHOW / HIDE PASSWORD
+
+    togglePassword.addEventListener("click", function() {
+
+        if (passwordInput.type === "password") {
+
+            passwordInput.type = "text";
+            togglePassword.textContent = "Hide";
+
+        } else {
+
+            passwordInput.type = "password";
+            togglePassword.textContent = "Show";
+
+        }
+
+        passwordInput.focus();
+
+    });
+
+
+    // REGISTRATION FORM SUBMISSION
+
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const studentData = {
+
+            name: document.getElementById("name").value.trim(),
+
+            email: document.getElementById("email").value.trim(),
+
+            college: document.getElementById("college").value.trim(),
+
+            course: document.getElementById("course").value.trim(),
+
+            year: Number(document.getElementById("year").value),
+
+            passwordHash: passwordInput.value
+
+        };
+
+        if (studentData.passwordHash.length < 8) {
+
+            message.style.color = "#FCA5A5";
+            message.textContent =
+                "Password must contain at least 8 characters.";
+
+            passwordInput.focus();
+            return;
+
+        }
+
+        button.disabled = true;
+        button.textContent = "Registering...";
+
+        message.style.color = "#F0ABFC";
+        message.textContent = "Creating your account...";
+
+        try {
+
+            const response = await fetch("/api/students/register", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(studentData)
+
+            });
+
+            const text = await response.text();
+
+            let result;
+
+            try {
+
+                result = text ? JSON.parse(text) : {};
+
+            } catch {
+
+                throw new Error(
+                    "Unexpected server response. Check the Spring Boot backend."
+                );
+
+            }
+
+            if (!response.ok) {
+
+                throw new Error(
+                    result.message || "Registration failed."
+                );
+
+            }
+
+            message.style.color = "#86EFAC";
+
+            message.textContent =
+                result.message || "Registration successful! Please login.";
+
+            form.reset();
+
+            passwordInput.type = "password";
+            togglePassword.textContent = "Show";
+
+        } catch(error) {
+
+            message.style.color = "#FCA5A5";
+            message.textContent = error.message;
+
+            console.error("Registration Error:", error);
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "Create Account →";
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

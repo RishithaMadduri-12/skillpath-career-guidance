@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillPath | Student Dashboard</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/animations.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #251438, #3B2450, #251438);
+            color: #FFF0FA;
+            padding: 30px;
+            overflow-x: hidden;
+        }
+
+        .dashboard {
+            width: 100%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 32px;
+            padding: 12px 0;
+        }
+
+        .topbar h1 {
+            font-size: 32px;
+            color: white;
+        }
+
+        .topbar h1 span {
+            color: #F0ABFC;
+        }
+
+        .logout {
+            padding: 11px 25px;
+            background: transparent;
+            color: #F0ABFC;
+            border: 1px solid #BE4BDB;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: .3s;
+        }
+
+        .logout:hover {
+            background: #BE4BDB;
+            color: white;
+        }
+
+        .welcome {
+            padding: 38px;
+            border-radius: 22px;
+            background: linear-gradient(
+                120deg,
+                rgba(190, 75, 219, .19),
+                rgba(240, 171, 252, .06)
+            );
+            border: 1px solid rgba(240, 171, 252, .35);
+            margin-bottom: 38px;
+        }
+
+        .welcome h2 {
+            color: #F0ABFC;
+            font-size: 29px;
+            margin-bottom: 15px;
+        }
+
+        .welcome p {
+            color: #E6D5EE;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        #studentName {
+            color: #F0ABFC;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .section-title {
+            color: #F0ABFC;
+            margin: 32px 0 23px;
+            font-size: 24px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 23px;
+        }
+
+        .card {
+            padding: 29px;
+            border-radius: 19px;
+            background: rgba(59, 36, 80, .85);
+            border: 1px solid rgba(190, 75, 219, .3);
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #F0ABFC;
+            box-shadow: 0 15px 35px rgba(190, 75, 219, .18);
+        }
+
+        .card h3 {
+            color: #F0ABFC;
+            font-size: 20px;
+            margin-bottom: 14px;
+        }
+
+        .card p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #D7C5E0;
+            min-height: 55px;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #F0ABFC;
+            font-weight: bold;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .card a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .footer {
+            text-align: center;
+            color: #BCA8C9;
+            font-size: 13px;
+            margin-top: 48px;
+            padding: 20px 0;
+            border-top: 1px solid rgba(240, 171, 252, .15);
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .topbar h1 {
+                font-size: 27px;
+            }
+
+            .welcome {
+                padding: 24px 19px;
+            }
+
+            .welcome h2 {
+                font-size: 23px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .card {
+                padding: 24px 19px;
+            }
+
+            .card p {
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="dashboard">
+
+    <header class="topbar">
+        <h1>Skill<span>Path</span></h1>
+        <a class="logout" href="#" onclick="logout(event)">Logout</a>
+    </header>
+
+    <section class="welcome">
+        <h2>Welcome to Your Dashboard!</h2>
+
+        <p>
+            Discover your strengths, identify skill gaps
+            and prepare for your dream career.
+        </p>
+
+        <p id="studentName">Student Dashboard</p>
+    </section>
+
+    <h2 class="section-title">Explore Your Career Journey</h2>
+
+    <section class="cards">
+
+        <article class="card">
+            <h3>📝 Skill Assessment</h3>
+            <p>Evaluate your current technical and professional skills.</p>
+            <a href="/assessment.html">Start Assessment →</a>
+        </article>
+
+        <article class="card">
+            <h3>💼 Career Paths</h3>
+            <p>Explore different IT career opportunities and required skills.</p>
+            <a href="/careers.html">Explore Careers →</a>
+        </article>
+
+        <article class="card">
+            <h3>📊 Skill Gap Analysis</h3>
+            <p>Understand the difference between your current skills and career requirements.</p>
+            <a href="/analysis.html">View Analysis →</a>
+        </article>
+
+        <article class="card">
+            <h3>🎯 Learning Roadmap</h3>
+            <p>Follow a personalized learning plan to improve your skills.</p>
+            <a href="/roadmap.html">View Roadmap →</a>
+        </article>
+
+        <article class="card">
+            <h3>📈 My Progress</h3>
+            <p>Track your learning activities and skill development.</p>
+            <a href="/progress.html">Track Progress →</a>
+        </article>
+
+        <!-- NEW JOBS MODULE -->
+        <article class="card">
+            <h3>💼 Jobs & Opportunities</h3>
+            <p>
+                Discover internships, fresher jobs and professional
+                opportunities that match your assessed skills.
+                Identify missing skills and improve your job readiness.
+            </p>
+            <a href="/jobs.html">Explore Jobs →</a>
+        </article>
+
+    </section>
+
+    <footer class="footer">
+        © 2026 SkillPath | Student Skill Gap Analyzer and Career Guidance Platform
+    </footer>
+
+</main>
+
+<script>
+    // Check student login
+    const studentId = localStorage.getItem("studentId");
+
+    if (!studentId) {
+        window.location.replace("/login.html");
+    }
+
+    // Display student name
+    const studentName = localStorage.getItem("studentName");
+
+    if (studentName) {
+        document.getElementById("studentName").textContent =
+            "Welcome, " + studentName + "!";
+    }
+
+    // Logout function
+    function logout(event) {
+        event.preventDefault();
+
+        localStorage.removeItem("studentId");
+        localStorage.removeItem("studentName");
+        localStorage.removeItem("studentEmail");
+        localStorage.removeItem("selectedCareer");
+
+        window.location.replace("/login.html");
+    }
+</script>
+
+</body>
+</html>

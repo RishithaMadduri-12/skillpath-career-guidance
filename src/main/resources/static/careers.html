@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillPath | Explore Career Paths</title>
+
+<style>
+:root {
+    --bg: #160d20;
+    --surface: #251735;
+    --card: #302044;
+    --primary: #BE4BDB;
+    --secondary: #F0ABFC;
+    --light: #FFF0FA;
+    --muted: #C5B3CE;
+    --border: rgba(240,171,252,0.17);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(190,75,219,0.14), transparent 30%),
+        radial-gradient(circle at 90% 85%, rgba(240,171,252,0.10), transparent 30%),
+        var(--bg);
+    color: var(--light);
+    overflow-x: hidden;
+}
+
+/* Background animation */
+
+.background-circle {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: -1;
+    animation: float 9s ease-in-out infinite alternate;
+}
+
+.circle1 {
+    width: 280px;
+    height: 280px;
+    background: var(--primary);
+    top: 15%;
+    left: -100px;
+}
+
+.circle2 {
+    width: 330px;
+    height: 330px;
+    background: #9333EA;
+    bottom: 5%;
+    right: -130px;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    from { transform: translateY(0) scale(1); }
+    to { transform: translateY(-35px) scale(1.1); }
+}
+
+/* Navigation */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(22,13,32,0.9);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    padding: 19px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--secondary);
+    font-size: 27px;
+    font-weight: 800;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 23px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+    position: relative;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--secondary);
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    left: 0;
+    bottom: -7px;
+    background: var(--secondary);
+    transition: 0.3s;
+}
+
+nav a:hover::after,
+nav a.active::after {
+    width: 100%;
+}
+
+/* Main container */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 48px auto;
+    animation: pageEnter 0.7s ease;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Heading */
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading-label {
+    display: inline-block;
+    background: rgba(190,75,219,0.13);
+    border: 1px solid var(--border);
+    color: var(--secondary);
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.heading h1 {
+    color: var(--light);
+    font-size: 36px;
+    margin-bottom: 13px;
+}
+
+.heading h1 span {
+    color: var(--secondary);
+}
+
+.heading p {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 700px;
+    margin: auto;
+    font-size: 15px;
+}
+
+/* Search */
+
+.search-area {
+    max-width: 520px;
+    margin: 0 auto 30px;
+    position: relative;
+}
+
+.search-area input {
+    width: 100%;
+    padding: 15px 20px;
+    padding-left: 46px;
+    background: rgba(48,32,68,0.9);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+    color: var(--light);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.search-area input:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 15px rgba(190,75,219,0.15);
+}
+
+.search-area input::placeholder {
+    color: #A895B5;
+}
+
+.search-icon {
+    position: absolute;
+    left: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--secondary);
+    font-size: 19px;
+    pointer-events: none;
+}
+
+/* Career count */
+
+.career-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.career-info p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.career-info span {
+    color: var(--secondary);
+    font-weight: 700;
+}
+
+/* Career cards */
+
+.career-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 22px;
+}
+
+.career-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #302044, #251735);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 25px;
+    transition: 0.35s;
+    display: flex;
+    flex-direction: column;
+    animation: cardEnter 0.6s ease both;
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.career-card::before {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: rgba(190,75,219,0.08);
+    right: -55px;
+    top: -65px;
+    transition: 0.4s;
+}
+
+.career-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(240,171,252,0.6);
+    box-shadow: 0 15px 35px rgba(190,75,219,0.12);
+}
+
+.career-card:hover::before {
+    transform: scale(1.5);
+}
+
+.career-icon {
+    width: 47px;
+    height: 47px;
+    border-radius: 13px;
+    background: rgba(190,75,219,0.16);
+    border: 1px solid rgba(240,171,252,0.15);
+    display: grid;
+    place-items: center;
+    color: var(--secondary);
+    font-size: 21px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.career-card h2 {
+    color: var(--secondary);
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.career-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 19px;
+    min-height: 70px;
+}
+
+.skills-heading {
+    color: var(--light);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-grow: 1;
+}
+
+.skill-tag {
+    background: rgba(240,171,252,0.08);
+    border: 1px solid rgba(240,171,252,0.13);
+    color: #E8D7F0;
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+}
+
+/* Select button */
+
+button {
+    background: linear-gradient(120deg, #BE4BDB, #9333C9);
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.3s;
+    box-shadow: 0 5px 17px rgba(190,75,219,0.18);
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 23px rgba(190,75,219,0.3);
+    filter: brightness(1.1);
+}
+
+/* Message */
+
+#message {
+    text-align: center;
+    color: var(--secondary);
+    margin-top: 22px;
+    min-height: 24px;
+    line-height: 1.7;
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--muted);
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 27px 15px;
+    color: #A895B5;
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 55px;
+    line-height: 1.7;
+}
+
+/* Responsive */
+
+@media(max-width:950px) {
+    .career-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:600px) {
+    nav {
+        justify-content: center;
+    }
+
+    nav a {
+        margin: 5px 9px;
+        font-size: 12px;
+    }
+
+    .container {
+        width: 92%;
+        margin: 32px auto;
+    }
+
+    .heading h1 {
+        font-size: 28px;
+    }
+
+    .heading p {
+        font-size: 13px;
+    }
+
+    .career-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .career-card {
+        padding: 22px;
+    }
+
+    .career-card p {
+        min-height: auto;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-circle circle1"></div>
+<div class="background-circle circle2"></div>
+
+<nav>
+    <div class="logo">SkillPath</div>
+
+    <div>
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/careers.html" class="active">Careers</a>
+        <a href="/roadmap.html">Roadmap</a>
+        <a href="/progress.html">Progress</a>
+        <a href="/analysis.html">Analysis</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <section class="heading">
+        <span class="heading-label">EXPLORE YOUR OPPORTUNITIES</span>
+
+        <h1>Discover Your <span>Career Path</span></h1>
+
+        <p>
+            Choose your career goal and evaluate your current skills.
+            SkillPath helps you identify skill gaps, understand career
+            requirements and create a personalized learning roadmap.
+        </p>
+    </section>
+
+    <div class="search-area">
+        <span class="search-icon">⌕</span>
+        <input
+            type="text"
+            id="careerSearch"
+            placeholder="Search your dream career..."
+            autocomplete="off">
+    </div>
+
+    <div class="career-info">
+        <p>Explore careers that match your interests.</p>
+        <p>Available careers: <span id="careerCount">14</span></p>
+    </div>
+
+    <div class="career-grid" id="careerGrid"></div>
+
+    <div id="message"></div>
+
+</main>
+
+<footer>
+    &copy; 2026 SkillPath | Student Skill Gap Analyzer and Career Guidance Platform
+</footer>
+
+<script>
+
+const careers = [
+    {
+        name: "Python Developer",
+        icon: "Py",
+        description: "Develop applications and software using Python programming.",
+        skills: ["Python", "OOP", "SQL", "Data Structures", "Git"]
+    },
+    {
+        name: "Java Developer",
+        icon: "J",
+        description: "Build reliable applications using Java and backend technologies.",
+        skills: ["Java", "OOP", "SQL", "Data Structures", "Spring Boot"]
+    },
+    {
+        name: "Web Developer",
+        icon: "</>",
+        description: "Create responsive and interactive websites.",
+        skills: ["HTML", "CSS", "JavaScript", "Responsive Design", "Git"]
+    },
+    {
+        name: "Full Stack Developer",
+        icon: "FS",
+        description: "Develop both frontend and backend parts of web applications.",
+        skills: ["HTML", "CSS", "JavaScript", "Java", "SQL", "REST APIs"]
+    },
+    {
+        name: "Software Engineer",
+        icon: "SE",
+        description: "Design, develop, test and maintain software applications.",
+        skills: ["Programming", "OOP", "Data Structures", "Algorithms", "Git"]
+    },
+    {
+        name: "Data Analyst",
+        icon: "DA",
+        description: "Analyze data and generate useful business insights.",
+        skills: ["Python", "SQL", "Excel", "Statistics", "Power BI"]
+    },
+    {
+        name: "Data Scientist",
+        icon: "DS",
+        description: "Use data analysis and machine learning to solve complex problems.",
+        skills: ["Python", "SQL", "Statistics", "Machine Learning", "Data Visualization"]
+    },
+    {
+        name: "Machine Learning Engineer",
+        icon: "ML",
+        description: "Build and deploy machine learning models.",
+        skills: ["Python", "Statistics", "Machine Learning", "Deep Learning", "SQL"]
+    },
+    {
+        name: "AI Engineer",
+        icon: "AI",
+        description: "Develop intelligent applications using artificial intelligence.",
+        skills: ["Python", "Machine Learning", "Deep Learning", "Mathematics", "AI Tools"]
+    },
+    {
+        name: "Cloud Engineer",
+        icon: "CL",
+        description: "Build and manage cloud infrastructure and services.",
+        skills: ["Linux", "Networking", "Cloud Computing", "Python", "Security"]
+    },
+    {
+        name: "Cybersecurity Analyst",
+        icon: "CS",
+        description: "Protect systems, networks and data from security threats.",
+        skills: ["Networking", "Linux", "Security", "Python", "Risk Analysis"]
+    },
+    {
+        name: "Database Developer",
+        icon: "DB",
+        description: "Design, develop and maintain database systems.",
+        skills: ["SQL", "Database Design", "MySQL", "Data Modeling", "Performance Tuning"]
+    },
+    {
+        name: "DevOps Engineer",
+        icon: "DO",
+        description: "Improve software development and deployment processes.",
+        skills: ["Linux", "Git", "Docker", "CI/CD", "Cloud Computing"]
+    },
+    {
+        name: "UI/UX Designer",
+        icon: "UX",
+        description: "Design user-friendly and visually appealing digital experiences.",
+        skills: ["Figma", "Wireframing", "Prototyping", "User Research", "Visual Design"]
+    }
+];
+
+const careerGrid = document.getElementById("careerGrid");
+const careerSearch = document.getElementById("careerSearch");
+const careerCount = document.getElementById("careerCount");
+
+function renderCareers(list) {
+
+    careerGrid.innerHTML = "";
+    careerCount.textContent = list.length;
+
+    if (list.length === 0) {
+        careerGrid.innerHTML = `
+            <div class="no-results">
+                No matching careers found. Try another search.
+            </div>
+        `;
+        return;
+    }
+
+    list.forEach((career, index) => {
+
+        const card = document.createElement("div");
+        card.className = "career-card";
+        card.style.animationDelay = (index * 0.05) + "s";
+
+        const icon = document.createElement("div");
+        icon.className = "career-icon";
+        icon.textContent = career.icon;
+
+        const heading = document.createElement("h2");
+        heading.textContent = career.name;
+
+        const description = document.createElement("p");
+        description.textContent = career.description;
+
+        const skillsHeading = document.createElement("h3");
+        skillsHeading.className = "skills-heading";
+        skillsHeading.textContent = "KEY SKILLS";
+
+        const skills = document.createElement("div");
+        skills.className = "skills";
+
+        career.skills.forEach(skill => {
+            const tag = document.createElement("span");
+            tag.className = "skill-tag";
+            tag.textContent = skill;
+            skills.appendChild(tag);
+        });
+
+        const button = document.createElement("button");
+        button.textContent = "Select Career →";
+        button.addEventListener("click", () => selectCareer(career.name));
+
+        card.append(
+            icon,
+            heading,
+            description,
+            skillsHeading,
+            skills,
+            button
+        );
+
+        careerGrid.appendChild(card);
+    });
+}
+
+function selectCareer(career) {
+
+    const studentId = localStorage.getItem("studentId");
+
+    if (!studentId) {
+        alert("Please log in before selecting a career.");
+        window.location.href = "/login.html";
+        return;
+    }
+
+    localStorage.setItem("selectedCareer", career);
+
+    document.getElementById("message").textContent =
+        career + " selected successfully. Opening assessment...";
+
+    setTimeout(() => {
+        window.location.href = "/assessment.html";
+    }, 700);
+}
+
+careerSearch.addEventListener("input", function() {
+
+    const searchValue = this.value.trim().toLowerCase();
+
+    const filteredCareers = careers.filter(career =>
+        career.name.toLowerCase().includes(searchValue) ||
+        career.skills.some(skill =>
+            skill.toLowerCase().includes(searchValue)
+        )
+    );
+
+    renderCareers(filteredCareers);
+});
+
+renderCareers(careers);
+
+</script>
+
+</body>
+</html>
